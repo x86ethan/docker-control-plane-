@@ -1,12 +1,22 @@
 from fastapi import FastAPI, HTTPException
+from fastapi.staticfiles import StaticFiles
+from fastapi.responses import RedirectResponse
 import json, yaml
 from pydantic import BaseModel 
 import os 
-
+import pathlib
 import subprocess
 
 
 app = FastAPI() 
+
+# Serve static files and redirect root
+BASE_DIR = pathlib.Path(__file__).resolve().parent
+app.mount("/static", StaticFiles(directory=os.path.join(BASE_DIR, "static")), name="static")
+
+@app.get("/")
+def read_root():
+    return RedirectResponse(url="/static/index.html")
 
 APP_DIR = "deployments/"
 
