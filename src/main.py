@@ -29,7 +29,7 @@ class Deployment(BaseModel):
     compose: dict
 
 # Add a new deployment
-@app.post("/deployments")
+@app.post("/api/deployments")
 async def create_deployment(deployment: Deployment, authorization: Annotated[str | None, Header()] = None):
 
     # Check token
@@ -53,7 +53,7 @@ async def create_deployment(deployment: Deployment, authorization: Annotated[str
     else:
         raise HTTPException(409)
 
-@app.get("/deployments")
+@app.get("/api/deployments")
 async def list_deployments(authorization: Annotated[str | None, Header()] = None):
 
     # Check token
@@ -70,7 +70,7 @@ async def list_deployments(authorization: Annotated[str | None, Header()] = None
     return res
 
 
-@app.get("/deployments/{deployment}")
+@app.get("/api/deployments/{deployment}")
 async def get_deployment_details(deployment: str, authorization: Annotated[str | None, Header()] = None): 
 
     # Check token
@@ -100,7 +100,7 @@ async def get_deployment_details(deployment: str, authorization: Annotated[str |
     
     raise HTTPException(404)
 
-@app.get("/deployments/{deployment}/start")
+@app.get("/api/deployments/{deployment}/start")
 def start_deployment(deployment: str, authorization: Annotated[str | None, Header()] = None): 
 
     # Check token
@@ -119,7 +119,7 @@ def start_deployment(deployment: str, authorization: Annotated[str | None, Heade
 
     raise HTTPException(404)
 
-@app.get("/deployments/{deployment}/stop")
+@app.get("/api/deployments/{deployment}/stop")
 def stop_deployment(deployment: str, authorization: Annotated[str | None, Header()] = None):
 
     # Check token
@@ -139,7 +139,7 @@ def stop_deployment(deployment: str, authorization: Annotated[str | None, Header
     
     raise HTTPException(404)
 
-@app.get("/deployments/{deployment}/logs")
+@app.get("/api/deployments/{deployment}/logs")
 def deployment_logs(deployment: str, authorization: Annotated[str | None, Header()] = None):
 
     # Check token
@@ -158,7 +158,7 @@ def deployment_logs(deployment: str, authorization: Annotated[str | None, Header
     
     raise HTTPException(404)
 
-@app.get("/auth/login")
+@app.get("/api/auth/login")
 def login(password: str):
 
 
@@ -169,7 +169,7 @@ def login(password: str):
     else: 
         raise HTTPException(403)
 
-@app.get("/auth/token")
+@app.get("/api/auth/token")
 def check_token(authorization: Annotated[str | None, Header()] = None):
 
     token = authorization.removeprefix("Bearer: ")
