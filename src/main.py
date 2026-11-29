@@ -1,11 +1,13 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Header
 from fastapi.staticfiles import StaticFiles
 from fastapi.responses import RedirectResponse
+from typing import Annotated
 import json, yaml
 from pydantic import BaseModel 
 import os 
 import pathlib
 import subprocess
+import auth
 
 
 app = FastAPI() 
@@ -130,3 +132,23 @@ def deployment_logs(deployment: str):
             
     
     raise HTTPException(404)
+
+@app.get("/auth/login")
+def login(password: str):
+
+
+    if auth.check_password(password):
+        # Return JWT token
+        token = auth.generate_token()
+        return {"token": token}
+    else: 
+        raise HTTPException(403)
+
+@app.get("/auth/token")
+def check_token(authorization: Annotated[str | None, Header()] = None):
+
+    token = authorization.removeprefix("Bearer: ")
+    if auth.check_token(token):
+        return {"valid": True}
+    else:
+        raise HTTPException(403, "Invalid Token")

@@ -3,7 +3,7 @@ name = "Docker-Plane"
 version = "0.1.0"
 description = "Default template for PDM package"
 authors = [{ name = "Ethan Robert", email = "ethan.robert@ik.me" }]
-dependencies = ["fastapi[standard]>=0.162.0"]
+dependencies = ["fastapi[standard]>=0.162.0", "pyjwt>=2.15.1", "bcrypt>=5.0.0"]
 requires-python = "==3.14.*"
 readme = "README.md"
 license = "MIT"
