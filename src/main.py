@@ -30,7 +30,11 @@ class Deployment(BaseModel):
 
 # Add a new deployment
 @app.post("/deployments")
-async def create_deployment(deployment: Deployment):
+async def create_deployment(deployment: Deployment, authorization: Annotated[str | None, Header()] = None):
+
+    # Check token
+    if not auth.check_token(authorization.removeprefix("Bearer: ")):
+        raise HTTPException(403, "Invalid token")
 
     # Check if app directory doesn't already exists
     DPL_DIR = os.path.join(APP_DIR, deployment.name)
@@ -50,7 +54,11 @@ async def create_deployment(deployment: Deployment):
         raise HTTPException(409)
 
 @app.get("/deployments")
-async def list_deployments():
+async def list_deployments(authorization: Annotated[str | None, Header()] = None):
+
+    # Check token
+    if not auth.check_token(authorization.removeprefix("Bearer: ")):
+        raise HTTPException(403, "Invalid token")
 
     res = []
 
@@ -63,7 +71,11 @@ async def list_deployments():
 
 
 @app.get("/deployments/{deployment}")
-async def get_deployment_details(deployment: str): 
+async def get_deployment_details(deployment: str, authorization: Annotated[str | None, Header()] = None): 
+
+    # Check token
+    if not auth.check_token(authorization.removeprefix("Bearer: ")):
+        raise HTTPException(403, "Invalid token")
 
     DPL_DIR = os.path.join(APP_DIR, deployment)
     if os.path.exists(DPL_DIR):
@@ -89,7 +101,11 @@ async def get_deployment_details(deployment: str):
     raise HTTPException(404)
 
 @app.get("/deployments/{deployment}/start")
-def start_deployment(deployment: str): 
+def start_deployment(deployment: str, authorization: Annotated[str | None, Header()] = None): 
+
+    # Check token
+    if not auth.check_token(authorization.removeprefix("Bearer: ")):
+        raise HTTPException(403, "Invalid token")
 
     DPL_DIR = os.path.join(APP_DIR, deployment)
     if os.path.exists(DPL_DIR):
@@ -104,7 +120,12 @@ def start_deployment(deployment: str):
     raise HTTPException(404)
 
 @app.get("/deployments/{deployment}/stop")
-def stop_deployment(deployment: str):
+def stop_deployment(deployment: str, authorization: Annotated[str | None, Header()] = None):
+
+    # Check token
+    if not auth.check_token(authorization.removeprefix("Bearer: ")):
+        raise HTTPException(403, "Invalid token")
+    
 
     DPL_DIR = os.path.join(APP_DIR, deployment)
     if os.path.exists(DPL_DIR):
@@ -119,7 +140,11 @@ def stop_deployment(deployment: str):
     raise HTTPException(404)
 
 @app.get("/deployments/{deployment}/logs")
-def deployment_logs(deployment: str):
+def deployment_logs(deployment: str, authorization: Annotated[str | None, Header()] = None):
+
+    # Check token
+    if not auth.check_token(authorization.removeprefix("Bearer: ")):
+        raise HTTPException(403, "Invalid token")
 
     DPL_DIR = os.path.join(APP_DIR, deployment)
     if os.path.exists(DPL_DIR):
