@@ -10,12 +10,7 @@
 
 <body>
 
-    <script src="check_password.js">
-    </script>
 
-    <script>
-        check_password();
-    </script>
 
     <main class="container">
         Bonsoir
@@ -40,6 +35,36 @@
             </article>
         </dialog>
     </main>
+
+    <script src="check_password.js">
+    </script>
+
+    <script>
+
+        // Check if password cookie already exists (to grant access quicky if user already auth)
+        const cookie = document.cookie;
+
+        var auth = false;
+
+        cookie.split(";").forEach(element => {
+            if (element.startsWith("token=")) {
+                console.log("Token exists. Hiding information dialog");
+                auth = true;
+            }
+        });
+
+        if (!auth) {
+            const params = new URLSearchParams(window.location.search);
+            const password = params.get("password");
+
+            check_password(password);
+        } else {
+            document.getElementById("login").style.display = "none";
+        }
+
+    </script>
+
+
 
 
 </body>

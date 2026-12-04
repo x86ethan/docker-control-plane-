@@ -1,8 +1,4 @@
-async function check_password() {
-
-    // Get password 
-    const params = new URLSearchParams(window.location.search);
-    const password = params.get("password");
+async function check_password(password) {
 
     var result;
 
@@ -21,16 +17,16 @@ async function check_password() {
         console.error(error.message);
     }
 
-    console.log("Token is", result["token"]);
-    token = result["token"];
+    const token = result["token"];
 
     var cookie = `${encodeURIComponent("token")}=${encodeURIComponent(token)}`;
-    const expiration = new Date(Date.now() + 6 * 3600).toUTCString();
+    const expiration = new Date(Date.now() + 6 * 3600 * 1000).toUTCString();
     cookie += `; expires=${expiration}`;
     cookie += `; path=/; secure;`
 
     document.cookie = cookie;
 
-    console.log(`Cookie set: ${cookie}`);
+    window.location.href = window.location.origin;
+
 }
 
