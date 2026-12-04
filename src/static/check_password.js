@@ -30,3 +30,35 @@ async function check_password(password) {
 
 }
 
+
+async function check_token(token) {
+
+    const url = window.location.origin + "/api/auth/token";
+    try {
+        console.log("Fetch...");
+        const response = await fetch(url, {
+            headers: {
+                "Authorization": "Bearer: " + token
+            }
+        });
+
+
+
+        if (!response.ok) {
+            throw new Error(`Response status: ${response.status}`);
+            return false;
+        }
+
+
+
+        const result = await response.json();
+        console.log("Valid: " + result["valid"]);
+        return result["valid"];
+
+    } catch (error) {
+        console.error(error.message);
+        return false;
+    }
+
+
+}

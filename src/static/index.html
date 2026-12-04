@@ -15,6 +15,9 @@
     <main class="container">
         Bonsoir
 
+        <dialog open id="loading">
+            <article aria-busy="true"></article>
+        </dialog>
 
         <dialog open id="login">
             <article>
@@ -39,28 +42,41 @@
     <script src="check_password.js">
     </script>
 
-    <script>
+    <script type="module">
 
         // Check if password cookie already exists (to grant access quicky if user already auth)
         const cookie = document.cookie;
 
         var auth = false;
+        var token;
 
-        cookie.split(";").forEach(element => {
+        cookie.split("; ").forEach(element => {
             if (element.startsWith("token=")) {
-                console.log("Token exists. Hiding information dialog");
-                auth = true;
+                token = element.split("=")[1];
+                console.log("Found token: " + token);
             }
         });
+
+        if (token != null) {
+            console.log("Checking token validity");
+            // Check token 
+            auth = await check_token(token);
+            console.log("Auth is now clear");
+        }
+
 
         if (!auth) {
             const params = new URLSearchParams(window.location.search);
             const password = params.get("password");
 
-            check_password(password);
+            if (password != null) {
+                check_password(password);
+            }
         } else {
             document.getElementById("login").style.display = "none";
         }
+
+        document.getElementById("loading").style.display = "none";
 
     </script>
 
